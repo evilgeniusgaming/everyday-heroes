@@ -191,9 +191,9 @@ export default class Advancement extends BaseAdvancement {
 	 * Prepare data for the Advancement.
 	 */
 	prepareData() {
-		this.title = this.title || this.constructor.metadata.title;
-		this.icon = this.icon || this.constructor.metadata.icon;
-		this.identifier = this.identifier || this.title.slugify({strict: true});
+		this.title ||= this.constructor.metadata.title;
+		this.icon ||= this.constructor.metadata.icon;
+		this.identifier ||= this.title.slugify({strict: true});
 	}
 
 	/* ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ */

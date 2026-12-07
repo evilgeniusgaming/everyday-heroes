@@ -23,6 +23,17 @@ export default class TypeField extends foundry.data.fields.ObjectField {
 	/* ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ */
 
 	/**
+	 * Get the fallback defaults if no data model is found.
+	 * @param {string} type - Specific type name.
+	 * @returns {object}
+	 */
+	getDefaultsForType(type) {
+		return {};
+	}
+
+	/* ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ */
+
+	/**
 	 * Get the DataModel definition for the specified type.
 	 * @param {object} value - Data being prepared for this field.
 	 * @param {DataField} parent - Parent field for which this is being prepared.
@@ -37,12 +48,17 @@ export default class TypeField extends foundry.data.fields.ObjectField {
 	/* ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ */
 
 	/** @override */
-	_cleanType(value, options) {
+	_cleanType(value, options, _state) {
 		if ( !(typeof value === "object") ) value = {};
 
+		const type = _state[game.system.id]?.type ?? value.type ?? _state.source?.type;
 		const cls = this.getModel(value);
-		if ( cls ) return cls.cleanData(value, options);
-		return value;
+		if ( cls ) return cls.cleanData(value, options, _state);
+		if ( options.partial ) return value;
+
+		// Use the defined defaults
+		const defaults = this.getDefaultsForType(type);
+		return foundry.utils.mergeObject(defaults, value, { inplace: false });
 	}
 
 	/* ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ */
@@ -50,7 +66,7 @@ export default class TypeField extends foundry.data.fields.ObjectField {
 	/** @override */
 	initialize(value, model, options={}) {
 		const cls = this.getModel(value, model);
-		if ( cls ) return new cls(value, {parent: model, ...options});
+		if ( cls ) return new cls(value, { parent: model, ...options });
 		return foundry.utils.deepClone(value);
 	}
 

@@ -121,13 +121,13 @@ export default class ItemEH extends DocumentMixin(Item) {
 		if ( idx === -1 ) throw new Error(`Advancement of ID ${id} could not be found to update`);
 
 		const advancement = this.system.advancement.get(id);
-		advancement.updateSource(updates);
 		if ( source ) {
+			advancement.updateSource(updates);
 			advancement.render();
 			return this;
 		}
 
-		advancementCollection[idx] = advancement.toObject();
+		advancementCollection[idx] = advancement.clone(updates, { keepId: true }).toObject();
 		return this.update({"system.advancement": advancementCollection}).then(r => {
 			advancement.render();
 			return r;

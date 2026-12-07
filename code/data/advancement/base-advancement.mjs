@@ -31,9 +31,9 @@ export default class BaseAdvancement extends SparseDataModel {
 			level: new foundry.data.fields.NumberField({
 				integer: true, initial: this.metadata?.multiLevel ? undefined : 1, min: 0, label: "EH.Level.Label[one]"
 			}),
-			title: new foundry.data.fields.StringField({initial: undefined, label: "EH.Advancement.Core.Title"}),
+			title: new foundry.data.fields.StringField({required: false, initial: undefined, label: "EH.Advancement.Core.Title"}),
 			icon: new foundry.data.fields.FilePathField({
-				initial: undefined, categories: ["IMAGE"], label: "EH.Advancement.Core.Icon"
+				required: false, initial: undefined, categories: ["IMAGE"], label: "EH.Advancement.Core.Icon"
 			}),
 			flags: new foundry.data.fields.ObjectField()
 		};
