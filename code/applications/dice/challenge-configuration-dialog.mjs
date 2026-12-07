@@ -30,7 +30,7 @@ export default class ChallengeConfigurationDialog extends BaseConfigurationDialo
 	finalizeRolls(action) {
 		const rolls = [];
 		for ( const roll of this.rolls ) {
-			switch (action) {
+			switch ( action ) {
 				case "advantage":
 					roll.options.advantageMode = CONFIG.Dice.ChallengeDie.MODES.ADVANTAGE;
 					break;

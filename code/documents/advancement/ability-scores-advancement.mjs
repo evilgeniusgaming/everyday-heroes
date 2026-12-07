@@ -51,7 +51,7 @@ export default class AbilityScoresAdvancement extends Advancement {
 	 * @returns {number|null}
 	 */
 	calculateAssignmentValue(assignment, method, rolls) {
-		switch (method) {
+		switch ( method ) {
 			case "startingArray":
 				return this.configuration.startingArray[assignment] ?? null;
 			case "pointBuy":

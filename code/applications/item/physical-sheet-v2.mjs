@@ -157,8 +157,8 @@ export default class PhysicalSheetV2 extends BaseItemSheetV2 {
 							html: `
 							<button type="button" class="icon fa-solid fa-plus" data-action="addSupplementalDamage" data-tooltip
 											aria-label="${_loc(
-								"EH.Action.AddSpecific", { type: _loc("EH.Equipment.Trait.SupplementalDamage.Label") }
-							)}"></button>
+												"EH.Action.AddSpecific", { type: _loc("EH.Equipment.Trait.SupplementalDamage.Label") }
+											)}"></button>
 							`
 						}],
 						group: {
@@ -205,8 +205,8 @@ export default class PhysicalSheetV2 extends BaseItemSheetV2 {
 								html: `
 								<button type="button" class="icon fa-solid fa-trash" data-action="removeSupplementalDamage"
 								        data-tooltip aria-label="${_loc(
-									"EH.Action.RemoveSpecific", { type: _loc("EH.Equipment.Trait.SupplementalDamage.Label") }
-								)}"></button>
+											"EH.Action.RemoveSpecific", { type: _loc("EH.Equipment.Trait.SupplementalDamage.Label") }
+										)}"></button>
 								`
 							}
 						],

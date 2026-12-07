@@ -314,6 +314,7 @@ function _handleDelete(source, identifier, item) {
 
 /**
  * Re-index all Item compendiums to include the identifier.
+ * @returns {object}
  * @private
  */
 async function _indexCompendiums() {

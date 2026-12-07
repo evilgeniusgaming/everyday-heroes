@@ -10,7 +10,7 @@ export default class RollField extends foundry.data.fields.JSONField {
 	/* ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ */
 
 	toObject(value) {
-		if (value instanceof Roll) value = value.toJSON();
+		if ( value instanceof Roll ) value = value.toJSON();
 		return super.toObject(value);
 	}
 }

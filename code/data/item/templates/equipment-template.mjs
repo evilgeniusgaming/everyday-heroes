@@ -51,7 +51,7 @@ export default class EquipmentTemplate {
 			const config = CONFIG.EverydayHeroes.equipmentProperties[property];
 			if ( !config ) continue;
 			let label = config.label;
-			switch (property) {
+			switch ( property ) {
 				case "burst":
 					label += ` ${numberFormat(this.rounds.burst) ?? "—"}`;
 					break;

@@ -17,7 +17,7 @@ export default class JournalEntrySheetEH extends foundry.applications.sheets.jou
 	 * @param {HTMLElement} element - The page application's rendered element.
 	 */
 	static onRenderJournalPageSheet(page, element) {
-		if (page.document.parent?.sheet instanceof JournalEntrySheetEH) {
+		if ( page.document.parent?.sheet instanceof JournalEntrySheetEH ) {
 			const newClass = page.document.getFlag("everyday-heroes", "style")
 				?? page.document.parent?.getFlag("everyday-heroes", "style");
 			element.classList.add("everyday-heroes", "eh-journal", "themed", "theme-light");

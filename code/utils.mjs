@@ -14,8 +14,8 @@ export function simplifyBonus(bonus, data={}) {
 	try {
 		const roll = new Roll(bonus, data);
 		return roll.isDeterministic ? Roll.safeEval(roll.formula) : 0;
-	} catch(error) {
-		console.error(error);
+	} catch ( err ) {
+		console.error(err);
 		return 0;
 	}
 }
@@ -194,7 +194,7 @@ function isValidUnit(unit) {
 		const formatter = new Intl.NumberFormat(game.i18n.lang, { style: "unit", unit });
 		formatter.format(1);
 		return true;
-	} catch(err) {
+	} catch {
 		return false;
 	}
 }
@@ -492,7 +492,7 @@ export async function handleTagInputAction(type, event) {
 	const shouldValidate = tagInput.dataset.validate;
 	const collection = foundry.utils.getProperty(this.document.toObject(), name);
 
-	switch (type) {
+	switch ( type ) {
 		case "add":
 			const validOptions = Array.from(event.target.list?.options ?? []).map(o => o.value);
 			if ( shouldValidate && !validOptions.includes(event.target.value) ) return;

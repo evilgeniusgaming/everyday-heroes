@@ -345,12 +345,12 @@ export default class VehicleData extends ActorDataModel.mixin(ConditionsTemplate
 						close: reject
 					}).render(true);
 				});
-			} catch(err) {
+			} catch {
 				return;
 			}
 			try {
 				await otherVehicle.system.removePerson(actor);
-			} catch(err) {
+			} catch ( err ) {
 				console.error(err.message);
 			}
 		}
@@ -439,7 +439,7 @@ export default class VehicleData extends ActorDataModel.mixin(ConditionsTemplate
 	 * @returns {Promise}
 	 */
 	async roll(type, config={}, message={}, dialog={}) {
-		switch (type) {
+		switch ( type ) {
 			case "vehicle-check":
 				return this.rollCheck(config, message, dialog);
 			case "vehicle-damage":

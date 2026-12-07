@@ -66,7 +66,7 @@ export default class AbilityScoresFlow extends AdvancementFlow {
 			method: this.method,
 			selectedSet: new Set(Object.values(this.assignments ?? {}))
 		});
-		switch (this.method) {
+		switch ( this.method ) {
 			case "rolling":
 				this.getRollingContext(context);
 				break;
@@ -200,7 +200,7 @@ export default class AbilityScoresFlow extends AdvancementFlow {
 			element.addEventListener("change", this._onAssignmentChoice.bind(this));
 		}
 
-		for (const element of html.querySelectorAll("[data-points]:not([disabled])")) {
+		for ( const element of html.querySelectorAll("[data-points]:not([disabled])") ) {
 			element.addEventListener("click", this._onPointBuyAction.bind(this));
 		}
 
@@ -272,7 +272,7 @@ export default class AbilityScoresFlow extends AdvancementFlow {
 
 		// Save roll
 		const index = event.target.closest("[data-index]").dataset.index;
-		while (this.rolls.length < index) this.rolls.push(null);
+		while ( this.rolls.length < index ) this.rolls.push(null);
 		this.rolls[index] = roll;
 		this.render();
 	}

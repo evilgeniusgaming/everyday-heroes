@@ -1,5 +1,7 @@
 /**
  * Register new menus in ProseMirror for system-specific styling.
+ * @param {any} proseMirrorMenu
+ * @param {object} dropdowns
  */
 export default function getProseMirrorMenuDropDowns(proseMirrorMenu, dropdowns) {
 	if ( !game.settings.get(game.system.id, "developerTools") ) return;
@@ -121,7 +123,7 @@ function headers(proseMirrorMenu) {
  * </p>
  * ```
  */
-function headingQuote(proseMirrorMenu) {
+function _headingQuote(proseMirrorMenu) {
 	// TODO: Figure out how to get this working
 	return [{
 		action: "eh-quoteHeading",

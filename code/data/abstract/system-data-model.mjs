@@ -108,7 +108,7 @@ export default class SystemDataModel extends foundry.abstract.TypeDataModel {
 				continue;
 			}
 			const mergedOptions = { ...a[key].options, ...b[key].options };
-			switch (b[key].constructor) {
+			switch ( b[key].constructor ) {
 				case foundry.data.fields.SchemaField:
 					const fields = this.mergeSchema(a[key].fields, b[key].fields);
 					Object.values(fields).forEach(f => f.parent = undefined);
@@ -264,11 +264,12 @@ export default class SystemDataModel extends foundry.abstract.TypeDataModel {
 	 * @param {object} data - The initial data object provided to the document creation request.
 	 * @param {object} options - Additional options which modify the creation request.
 	 * @param {User} user - The User requesting the document creation.
+	 * @returns {boolean|void}
 	 * @protected
 	 */
 	async _preCreate(data, options, user) {
 		for ( const name of this.constructor._getMethods({ startingWith: "_preCreate" }) ) {
-			if ((await this[name](data, options, user)) === false) return false;
+			if ( (await this[name](data, options, user)) === false ) return false;
 		}
 	}
 
@@ -279,11 +280,12 @@ export default class SystemDataModel extends foundry.abstract.TypeDataModel {
 	 * @param {object} changed - The differential data that is changed relative to the documents prior values.
 	 * @param {object} options - Additional options which modify the update request.
 	 * @param {User} user - The User requesting the document update.
+	 * @returns {boolean|void}
 	 * @protected
 	 */
 	async _preUpdate(changed, options, user) {
 		for ( const name of this.constructor._getMethods({ startingWith: "_preUpdate" }) ) {
-			if ((await this[name](changed, options, user)) === false) return false;
+			if ( (await this[name](changed, options, user)) === false ) return false;
 		}
 	}
 
@@ -293,11 +295,12 @@ export default class SystemDataModel extends foundry.abstract.TypeDataModel {
 	 * Pre-deletion logic for this system data.
 	 * @param {object} options - Additional options which modify the deletion request.
 	 * @param {User} user - The User requesting the document deletion.
+	 * @returns {boolean|void}
 	 * @protected
 	 */
 	async _preDelete(options, user) {
 		for ( const name of this.constructor._getMethods({ startingWith: "_preDelete" }) ) {
-			if ((await this[name](options, user)) === false) return false;
+			if ( (await this[name](options, user)) === false ) return false;
 		}
 	}
 

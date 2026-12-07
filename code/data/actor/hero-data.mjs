@@ -241,7 +241,7 @@ export default class HeroData extends ActorDataModel.mixin(
 
 	prepareEmbeddedConcept() {
 		for ( const item of this.parent.items ) {
-			switch (item.type) {
+			switch ( item.type ) {
 				case "origin":
 					this.details.origin = item;
 					break;
@@ -374,7 +374,7 @@ export default class HeroData extends ActorDataModel.mixin(
 				try {
 					const shouldRemoveAdvancements = await AdvancementConfirmationDialog.forLevelDown(this.parent);
 					if ( shouldRemoveAdvancements ) return manager.render(true);
-				} catch(err) { }
+				} catch { }
 			}
 		}
 	}

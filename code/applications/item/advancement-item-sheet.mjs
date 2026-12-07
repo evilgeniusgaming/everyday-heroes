@@ -150,7 +150,7 @@ export default class AdvancementItemSheet extends BaseItemSheet {
 		const advancement = this.item.system.advancement.get(id);
 		let manager;
 		if ( ["edit", "delete", "duplicate"].includes(action) && !advancement ) return;
-		switch (action) {
+		switch ( action ) {
 			case "add": return AdvancementSelection.createDialog(this.item);
 			case "edit": return new advancement.constructor.metadata.apps.config(advancement).render(true);
 			case "delete":
@@ -185,7 +185,7 @@ export default class AdvancementItemSheet extends BaseItemSheet {
 	/* ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ */
 
 	_handleDroppedData(event, data) {
-		switch (data.type) {
+		switch ( data.type ) {
 			case "Advancement":
 			case "Item":
 				return this._onDropAdvancement(event, data);
@@ -200,6 +200,7 @@ export default class AdvancementItemSheet extends BaseItemSheet {
 	 * Handle the dropping of an advancement or item with advancements onto the advancements tab.
 	 * @param {DragEvent} event - The concluding DragEvent which contains drop data.
 	 * @param {object} data - The data transfer extracted from the event.
+	 * @returns {false|void}
 	 */
 	async _onDropAdvancement(event, data) {
 		let advancements;
@@ -224,7 +225,7 @@ export default class AdvancementItemSheet extends BaseItemSheet {
 		if ( showDialog ) {
 			try {
 				advancements = await AdvancementMigrationDialog.createDialog(this.item, advancements);
-			} catch(error) {
+			} catch {
 				return false;
 			}
 		}

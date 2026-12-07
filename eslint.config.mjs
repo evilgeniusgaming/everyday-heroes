@@ -131,7 +131,8 @@ export default defineConfig([
 				ignoreTrailingComments: true,
 				ignoreUrls: true,
 				ignoreStrings: true,
-				ignoreTemplateLiterals: true
+				ignoreTemplateLiterals: true,
+				tabWidth: 2
 			}],
 			"no-extra-boolean-cast": ["warn", { enforceForLogicalOperands: true }],
 			"@stylistic/no-extra-semi": "warn",
@@ -140,7 +141,7 @@ export default defineConfig([
 			"no-throw-literal": "error",
 			"@stylistic/no-trailing-spaces": "warn",
 			"no-useless-escape": ["warn", { allowRegexCharacters: ["-"] }],
-			"no-unused-vars": ["warn", { args: "none" }],
+			"no-unused-vars": ["warn", { args: "none", argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
 			"@stylistic/nonblock-statement-body-position": ["warn", "beside"],
 			"one-var": ["warn", "never"],
 			"@stylistic/operator-linebreak": ["warn", "before", {

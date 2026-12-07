@@ -38,7 +38,7 @@ export default class SizeTemplate extends foundry.abstract.DataModel {
 
 	async _preCreateSize(data, options, user) {
 		if ( !foundry.utils.hasProperty(data, "prototypeToken.width")
-			&& !foundry.utils.hasProperty(data, "prototypeToken.height")) {
+			&& !foundry.utils.hasProperty(data, "prototypeToken.height") ) {
 			const size = CONFIG.EverydayHeroes.sizes[this.traits.size]?.token;
 			this.parent.updateSource({ "prototypeToken.width": size, "prototypeToken.height": size });
 		}
@@ -54,7 +54,7 @@ export default class SizeTemplate extends foundry.abstract.DataModel {
 		const newIsTitanic = CONFIG.EverydayHeroes.sizes[newSize]?.titanic ?? false;
 		if ( (newIsTitanic !== this.traits.isTitanic) && this.constructor.mixes("MovementTemplate") ) {
 			if ( (newIsTitanic && (this.attributes.movement.units !== "space"))
-		  	|| (!newIsTitanic && (this.attributes.movement.units === "space"))) {
+		  	|| (!newIsTitanic && (this.attributes.movement.units === "space")) ) {
 				const adjustValue = keyPath => {
 					const value = foundry.utils.getProperty(changed, keyPath) ?? foundry.utils.getProperty(this.parent, keyPath);
 					foundry.utils.setProperty(changed, keyPath, Math.floor(value * (newIsTitanic ? 0.2 : 5)));

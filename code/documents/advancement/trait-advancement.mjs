@@ -66,7 +66,7 @@ export default class TraitAdvancement extends Advancement {
 	 * @type {Object<string, LabeledConfiguration>}
 	 */
 	get options() {
-		switch (this.configuration.type) {
+		switch ( this.configuration.type ) {
 			case "asi":
 			case "save": return CONFIG.EverydayHeroes.abilities;
 			case "skill": return CONFIG.EverydayHeroes.skills;
@@ -143,12 +143,12 @@ export default class TraitAdvancement extends Advancement {
 	 * @returns {boolean}
 	 */
 	canApply(key, system) {
-		switch (this.configuration.type) {
+		switch ( this.configuration.type ) {
 			case "asi": return system.abilities[key]?.value < system.abilities[key]?.max;
 			case "save": return system.abilities[key]?.saveProficiency.multiplier < 1;
 			case "skill":
 				const skill = system.skills[key]?.proficiency.multiplier;
-				switch (this.configuration.mode) {
+				switch ( this.configuration.mode ) {
 					case "default": return skill < 1;
 					case "upgrade": return skill < 2;
 					case "expertise": return skill === 1;
@@ -170,7 +170,7 @@ export default class TraitAdvancement extends Advancement {
 				data.assignments.delete(key);
 				continue;
 			}
-			switch (this.configuration.type) {
+			switch ( this.configuration.type ) {
 				case "asi":
 					updates[`system.abilities.${key}.value`] =
 						(source.abilities?.[key]?.value ?? this.actor.system.abilities[key].value) + 1;
@@ -180,7 +180,7 @@ export default class TraitAdvancement extends Advancement {
 					break;
 				case "skill":
 					let value;
-					switch (this.configuration.mode) {
+					switch ( this.configuration.mode ) {
 						case "default": value = 1; break;
 						case "upgrade": value = system.skills[key].proficiency.multiplier + 1; break;
 						case "expertise": value = 2; break;
@@ -215,12 +215,12 @@ export default class TraitAdvancement extends Advancement {
 	 * @returns {boolean}
 	 */
 	canReverse(key, system) {
-		switch (this.configuration.type) {
+		switch ( this.configuration.type ) {
 			case "asi": return system.abilities[key]?.value > 0;
 			case "save": return system.abilities[key]?.saveProficiency.multiplier >= 1;
 			case "skill":
 				const skill = system.skills[key]?.proficiency.multiplier;
-				switch (this.configuration.mode) {
+				switch ( this.configuration.mode ) {
 					case "default":
 					case "upgrade": return skill >= 0;
 					case "expertise": return skill >= 1;
@@ -238,7 +238,7 @@ export default class TraitAdvancement extends Advancement {
 
 		for ( const key of this.value.assignments ?? [] ) {
 			if ( !this.canReverse(key, system) ) continue;
-			switch (this.configuration.type) {
+			switch ( this.configuration.type ) {
 				case "asi":
 					const sourceValue = this.actor.system.toObject().abilities?.[key]?.value;
 					updates[`system.abilities.${key}.value`] = (sourceValue ?? this.actor.system.abilities[key].value) - 1;
@@ -248,7 +248,7 @@ export default class TraitAdvancement extends Advancement {
 					break;
 				case "skill":
 					let value;
-					switch (this.configuration.mode) {
+					switch ( this.configuration.mode ) {
 						case "default": value = 0; break;
 						case "upgrade": value = system.skills[key].proficiency.multiplier - 1; break;
 						case "expertise": value = 1; break;

@@ -75,7 +75,7 @@ export default class ConditionSheet extends BaseItemSheet {
 		const index = event.target.closest("[data-index]").dataset.index;
 		const effect = this.item.system.levels[index].effect;
 		const changesCollection = effect?.changes;
-		switch (type) {
+		switch ( type ) {
 			case "add":
 				changesCollection.push({key: "", mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: ""});
 				return await effect.update({changes: changesCollection});

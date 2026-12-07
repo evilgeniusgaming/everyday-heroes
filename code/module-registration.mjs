@@ -10,7 +10,7 @@ export function registerModuleData() {
 		try {
 			const complete = methods.map(m => m(manifest)).filter(r => r);
 			if ( complete.length ) systemLog(`Registered ${manifest.title} data: ${complete.join(", ")}`);
-		} catch(err) {
+		} catch ( err ) {
 			systemLog(`Error registering ${manifest.title}\n`, { extras: [err.message], level: "error" });
 		}
 	}
@@ -55,7 +55,7 @@ export function setupModulePacks() {
 		try {
 			const complete = setupMethods.map(m => m(pack)).filter(r => r);
 			if ( complete.length ) systemLog(`Finished setting up ${pack.metadata.label}: ${complete.join(", ")}`);
-		} catch(err) {
+		} catch ( err ) {
 			systemLog(`Error setting up ${pack.title}\n`, { extras: [err.message], level: "error" });
 		}
 	}

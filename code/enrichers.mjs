@@ -540,7 +540,7 @@ async function enrichEmbed(config, label, options) {
 		try {
 			const parsed = foundry.utils.parseUuid(value);
 			if ( parsed.documentId ) config.uuid = value;
-		} catch(err) {}
+		} catch {}
 	}
 
 	config.doc = await fromUuid(config.uuid, { relative: options.relativeTo });

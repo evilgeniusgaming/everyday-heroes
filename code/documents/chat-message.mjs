@@ -233,7 +233,7 @@ export default class ChatMessageEH extends ChatMessage {
 					maxWidth, maxRange, templateData: { "flags.everyday-heroes": { weapon } }
 				}).place();
 				templates.push(template[0]);
-			} catch(err) {
+			} catch ( err ) {
 				if ( !(err instanceof SuppressiveFireTemplate.PlacementCanceledError) ) throw err;
 			}
 		}
@@ -272,7 +272,7 @@ export default class ChatMessageEH extends ChatMessage {
 		config.event = event;
 		const targets = message.getActionTargets();
 
-		switch (action) {
+		switch ( action ) {
 			case "roll":
 				for ( const token of targets ) {
 					await token.actor.roll(type, config, {

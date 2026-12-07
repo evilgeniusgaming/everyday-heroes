@@ -151,7 +151,7 @@ export default class ActorEH extends DocumentMixin(Actor) {
 		};
 		if ( config.dialog ) {
 			try { foundry.utils.mergeObject(result, await RestDialog.rest(this, config)); }
-			catch(err) { return; }
+			catch { return; }
 		}
 
 		/**
@@ -355,7 +355,7 @@ export default class ActorEH extends DocumentMixin(Actor) {
 	 */
 	async roll(type, config={}, message={}, dialog={}) {
 		let method;
-		switch (type) {
+		switch ( type ) {
 			case "ability-check":
 				method = "rollAbilityCheck";
 				break;
@@ -953,7 +953,7 @@ export default class ActorEH extends DocumentMixin(Actor) {
 		if ( dialogConfig.configure ) {
 			try {
 				rolls = await Roll.DefaultConfigurationDialog.configure(configs, dialogConfig, message);
-			} catch(err) {
+			} catch ( err ) {
 				if ( !err ) return;
 				throw err;
 			}

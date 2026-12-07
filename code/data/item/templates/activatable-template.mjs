@@ -132,7 +132,7 @@ export default class ActivatableTemplate extends foundry.abstract.DataModel {
 	get consumptionTargets() {
 		const config = CONFIG.EverydayHeroes.consumptionTypes[this.resource.type];
 		if ( !this.actor || !config || config.target === false ) return null;
-		switch (this.resource.type) {
+		switch ( this.resource.type ) {
 			case "resource":
 				return Object.entries(this.actor.system.resources ?? {}).reduce((obj, [key, resource]) => {
 					if ( !resource.disabled ) obj[key] = resource.label;
@@ -227,7 +227,7 @@ export default class ActivatableTemplate extends foundry.abstract.DataModel {
 
 	prepareFinalResourceLabel() {
 		const number = numberFormat(this.resource.amount);
-		switch (this.resource.type) {
+		switch ( this.resource.type ) {
 			case "resource":
 				const resource = this.actor?.system.resources?.[this.resource.target];
 				this.resource.label = game.i18n.format("EH.Resource.Consumption", {
@@ -245,8 +245,8 @@ export default class ActivatableTemplate extends foundry.abstract.DataModel {
 	prepareFinalUses() {
 		try {
 			this.uses.max = simplifyBonus(this.uses.max, this.parent.getRollData({ deterministic: true }));
-		} catch(error) {
-			console.error("Problem!", error);
+		} catch ( err ) {
+			console.error("Problem!", err);
 			// TODO: Add sheet warnings
 			this.uses.max = 0;
 		}
@@ -285,25 +285,24 @@ export default class ActivatableTemplate extends foundry.abstract.DataModel {
 							? createFormOptions(context.system.consumptionTargets)
 							: undefined
 					}) : null
-				],
-				group: { label: "EH.Consumption.Label" }
-			},
-			// TODO: Dice consumption
-			{
-				fields: [
-					this._createFormField(context, "uses.max", { classes: "label-top" }),
-					this._createFormField(context, "uses.period", {
-						classes: "label-top",
-						options: createFormOptions(CONFIG.EverydayHeroes.recoveryPeriods)
-					})
-				],
-				group: { label: "EH.Uses.Label" }
-			},
-			"recharge" in context.system ? {
-				fields: [this._createFormField(context, "recharge.target", { classes: "label-top" })],
-				group: { label: "EH.Recharge.Label" }
-			} : null
-		];
+			],
+			group: { label: "EH.Consumption.Label" }
+		},
+		// TODO: Dice consumption
+		{
+			fields: [
+				this._createFormField(context, "uses.max", { classes: "label-top" }),
+				this._createFormField(context, "uses.period", {
+					classes: "label-top",
+					options: createFormOptions(CONFIG.EverydayHeroes.recoveryPeriods)
+				})
+			],
+			group: { label: "EH.Uses.Label" }
+		},
+		"recharge" in context.system ? {
+			fields: [this._createFormField(context, "recharge.target", { classes: "label-top" })],
+			group: { label: "EH.Recharge.Label" }
+		} : null];
 	}
 
 	/* ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ */

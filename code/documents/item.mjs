@@ -265,7 +265,7 @@ export default class ItemEH extends DocumentMixin(Item) {
 		let updates;
 		try {
 			updates = item.prepareActivationUpdates(activationConfig);
-		} catch(err) {
+		} catch ( err ) {
 			ui.notifications.warn(err.message);
 			return;
 		}
@@ -728,7 +728,7 @@ export default class ItemEH extends DocumentMixin(Item) {
 					}
 				}).place(this.actor?.sheet);
 				template = template[0];
-			} catch(err) {
+			} catch ( err ) {
 				if ( !(err instanceof SuppressiveFireTemplate.PlacementCanceledError) ) throw err;
 			}
 		}
@@ -766,7 +766,7 @@ export default class ItemEH extends DocumentMixin(Item) {
 	 */
 	async roll(type, config={}, message={}, dialog={}) {
 		let method;
-		switch (type) {
+		switch ( type ) {
 			case "activate":
 				method = "activate";
 				break;

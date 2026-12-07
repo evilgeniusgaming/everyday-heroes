@@ -104,7 +104,7 @@ export default class DamageRoll extends BaseRoll {
 
 			// Merge parenthetical terms that follow string terms to build a dice term (to allow criticals)
 			else if ( (term instanceof ParentheticalTerm) && (prevTerm instanceof StringTerm)
-				&& prevTerm.term.match(/^[0-9]*d$/)) {
+				&& prevTerm.term.match(/^[0-9]*d$/) ) {
 				if ( term.isDeterministic ) {
 					let newFormula = `${prevTerm.term}${term.evaluate().total}`;
 					let deleteCount = 2;
@@ -123,7 +123,7 @@ export default class DamageRoll extends BaseRoll {
 
 			// Merge any parenthetical terms followed by string terms
 			else if ( (term instanceof ParentheticalTerm || term instanceof FunctionTerm) && (nextTerm instanceof StringTerm)
-				&& nextTerm.term.match(/^d[0-9]*$/)) {
+				&& nextTerm.term.match(/^d[0-9]*$/) ) {
 				if ( term.isDeterministic ) {
 					const newFormula = `${term.evaluate().total}${nextTerm.term}`;
 					const newTerm = (new Roll(newFormula)).terms[0];

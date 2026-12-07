@@ -284,6 +284,7 @@ export default class Advancement extends BaseAdvancement {
 	/**
 	 * Present a Dialog form to confirm deletion of this Advancement.
 	 * @param {object} [options] - Positioning and sizing options for the resulting dialog.
+	 * @param {Dialog} [options.sheet]
 	 * @returns {Promise<Advancement>} - A Promise which resolves to the deleted Advancement.
 	 */
 	async deleteDialog({ sheet, ...options }={}) {
@@ -391,6 +392,7 @@ export default class Advancement extends BaseAdvancement {
 	 * @param {object} [options={}]
 	 * @param {object} [options.changes={}] - Additional changes to apply when creating the clone.
 	 * @param {string} [options.id] - Optional ID to use instead of the random one.
+	 * @returns {ItemEH|null}
 	 */
 	async createItemData(uuid, { changes={}, id }={}) {
 		const source = await fromUuid(uuid);

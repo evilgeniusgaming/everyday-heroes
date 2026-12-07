@@ -46,7 +46,7 @@ export default class TraitConfig extends AdvancementConfig {
 		if ( traitConfig.hintImprovement ) improvement = game.i18n.localize(traitConfig.hintImprovement);
 		else if ( (this.advancement.configuration.type === "skill") && this.advancement.configuration.expertise ) {
 			improvement = game.i18n.localize("EH.Proficiency.Level.Expertise").toLowerCase();
-	  } else improvement = game.i18n.localize("EH.Proficiency.Label[one]").toLowerCase();
+		} else improvement = game.i18n.localize("EH.Proficiency.Label[one]").toLowerCase();
 		context.choicesHint = game.i18n.format("EH.Advancement.Trait.Choices.Hint", { type });
 		context.fixedHint = game.i18n.format("EH.Advancement.Trait.Fixed.Hint", { type, improvement });
 

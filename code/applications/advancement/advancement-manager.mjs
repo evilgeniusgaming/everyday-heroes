@@ -494,9 +494,9 @@ export default class AdvancementManager extends Application {
 				this.#stepIndex++;
 				this.clone.reset();
 			} while ( this.step?.automatic );
-		} catch(error) {
-			if ( !(error instanceof Advancement.ERROR) ) throw error;
-			ui.notifications.error(error.message);
+		} catch ( err ) {
+			if ( !(err instanceof Advancement.ERROR) ) throw err;
+			ui.notifications.error(err.message);
 			this.step.automatic = false;
 			if ( this.step.type === "restore" ) this.step.type = "forward";
 		} finally {
@@ -536,9 +536,9 @@ export default class AdvancementManager extends Application {
 				else if ( flow ) await flow.attachRetainedData(await flow.advancement.reverse(flow.level));
 				this.clone.reset();
 			} while ( this.step?.automatic );
-		} catch(error) {
-			if ( !(error instanceof Advancement.ERROR) ) throw error;
-			ui.notifications.error(error.message);
+		} catch ( err ) {
+			if ( !(err instanceof Advancement.ERROR) ) throw err;
+			ui.notifications.error(err.message);
 			this.step.automatic = false;
 		} finally {
 			this.#advancing = false;

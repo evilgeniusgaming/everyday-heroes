@@ -6,7 +6,7 @@ export default class CombatTrackerEH extends foundry.applications.sidebar.tabs.C
 		const combatantId = target.closest("[data-combatant-id]").dataset.combatantId;
 		const combatant = this.viewed.combatants.get(combatantId);
 		const action = target.dataset.control || target.dataset.action;
-		if (action === "rollInitiative" && combatant?.actor) {
+		if ( action === "rollInitiative" && combatant?.actor ) {
 			return combatant.actor.configureInitiativeRoll({ event });
 		}
 		return super._onCombatantControl(event);

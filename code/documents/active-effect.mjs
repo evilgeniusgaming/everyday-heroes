@@ -40,11 +40,11 @@ export default class ActiveEffectEH extends ActiveEffect {
 		try {
 			try {
 				delta = JSON.parse(change.value);
-			} catch(err) {
+			} catch {
 				delta = change.value;
 			}
 			delta = field._ehCastDelta(delta);
-		} catch(err) {
+		} catch ( err ) {
 			console.warn(
 				`Actor ${document.name} [${document.id}] | Unable to parse active effect change `
 				+ `for %c${change.key}%c "${change.value}": %c${err.message}`,
@@ -211,12 +211,11 @@ export default class ActiveEffectEH extends ActiveEffect {
 	static async onEffectAction(event) {
 		event.preventDefault();
 		const { effectId, parentId } = event.currentTarget.closest("[data-effect-id]")?.dataset ?? {};
-		const id = event.currentTarget.closest("[data-effect-id]")?.dataset.effectId;
 		const effect = parentId
 			? this.document.items.get(parentId)?.effects.get(effectId)
 			: this.document.effects.get(effectId);
 		const type = event.currentTarget.dataset.type ?? event.currentTarget.dataset.action;
-		switch (type) {
+		switch ( type ) {
 			case "add":
 			case "addDocument":
 				return ActiveEffectEH._onAddEffect.call(this, event, event.currentTarget);
@@ -242,6 +241,7 @@ export default class ActiveEffectEH extends ActiveEffect {
 	 * @this {EHActorSheet|EHItemSheet}
 	 * @param {Event} event - Triggering click event.
 	 * @param {HTMLElement} target - Button that was clicked.
+	 * @returns {ActiveEffectEH[]}
 	 */
 	static _onAddEffect(event, target) {
 		const section = target.closest("[data-section-id]")?.dataset.sectionId;

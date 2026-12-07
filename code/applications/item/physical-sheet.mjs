@@ -99,7 +99,7 @@ export default class PhysicalSheet extends BasePhysicalSheet {
 			"Everyday Heroes | Damage action does not work on types without supplemental damage."
 		);
 
-		switch (type) {
+		switch ( type ) {
 			case "add":
 				damageCollection.push({});
 				break;

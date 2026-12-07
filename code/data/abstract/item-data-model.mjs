@@ -83,7 +83,7 @@ export default class ItemDataModel extends SystemDataModel {
 	/**
 	 * Create form field configuration for a specific field within system data.
 	 * @param {ApplicationRenderContext} context
-	 * @param {string} keyPath,
+	 * @param {string} keyPath
 	 * @param {object} [options={}]
 	 * @returns {object|null}
 	 */

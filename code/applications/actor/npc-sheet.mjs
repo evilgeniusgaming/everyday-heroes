@@ -1,4 +1,4 @@
-import { filterObject, numberFormat } from "../../utils.mjs";
+import { numberFormat } from "../../utils.mjs";
 import BaseActorSheet from "./base-actor-sheet.mjs";
 
 /**

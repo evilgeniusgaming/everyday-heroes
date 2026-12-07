@@ -85,7 +85,7 @@ export default class ResourceConfig extends BaseConfig {
 		event.preventDefault();
 		const { action, key } = event.currentTarget.dataset;
 
-		switch (action) {
+		switch ( action ) {
 			case "add":
 				let resource;
 				if ( key ) {
@@ -93,7 +93,10 @@ export default class ResourceConfig extends BaseConfig {
 					this.resourceId = key;
 				} else {
 					const data = foundry.utils.expandObject(this._getSubmitData());
-					if ( !data.custom.label ) return ui.notifications.warn(game.i18n.localize("EH.Resource.Config.Warning.NoLabel"));
+					if ( !data.custom.label ) {
+						ui.notifications.warn(game.i18n.localize("EH.Resource.Config.Warning.NoLabel"));
+						return;
+					}
 					resource = data.custom;
 					this.resourceId = resource.label.slugify({ strict: true });
 				}

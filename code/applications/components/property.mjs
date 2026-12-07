@@ -218,7 +218,7 @@ export default class PropertyElement extends AdoptedStyleSheetMixin(AbstractForm
 
 	/**
 	 * Redirect focus requests into the inner input.
-	 * @param {object} options  Focus options forwarded to inner input.
+	 * @param {object} options - Focus options forwarded to inner input.
 	 */
 	focus(options) {
 		this.#shadowRoot.querySelector("input")?.focus(options);
@@ -228,7 +228,7 @@ export default class PropertyElement extends AdoptedStyleSheetMixin(AbstractForm
 
 	/**
 	 * Handle a click event for modifying the value.
-	 * @param {PointerEvent} event  Triggering click event.
+	 * @param {PointerEvent} event - Triggering click event.
 	 */
 	#onClick(event) {
 		event.preventDefault();

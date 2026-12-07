@@ -115,6 +115,7 @@ export default class HeroSheet extends BaseActorSheet {
 	/**
 	 * Handle adding & removing entries from the persona lists.
 	 * @param {Event} event - Triggering click event.
+	 * @returns {any}
 	 */
 	async _onPersonaAction(event) {
 		event.preventDefault();
@@ -122,7 +123,7 @@ export default class HeroSheet extends BaseActorSheet {
 		const section = event.target.closest("[data-section]")?.dataset.section;
 		const collection = this.actor.system.biography[section];
 		if ( !collection ) return console.warn(`Persona section ${section} not found.`);
-		switch (type) {
+		switch ( type ) {
 			case "add":
 				collection.push("");
 				return this.actor.update({[`system.biography.${section}`]: collection});

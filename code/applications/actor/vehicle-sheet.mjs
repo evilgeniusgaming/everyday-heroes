@@ -115,7 +115,7 @@ export default class VehicleSheet extends BaseActorSheet {
 		const driverSkill = system.driverSkill;
 		const rollData = context.actor.getRollData({ determinsitic: true });
 		for ( const [key, roll] of Object.entries(CONFIG.EverydayHeroes.vehicleRolls) ) {
-			switch (roll.type) {
+			switch ( roll.type ) {
 				case "vehicle-check":
 					const ability = system.abilities[roll.ability];
 					let mod = driverSkill?.mod ?? 0;
@@ -188,7 +188,7 @@ export default class VehicleSheet extends BaseActorSheet {
 		const actor = id ? this.actor.system.people.get(id)?.document : null;
 		if ( !actor ) return;
 		const { type } = event.currentTarget.dataset;
-		switch (type) {
+		switch ( type ) {
 			case "exit":
 				return this.actor.system.removePerson(actor);
 			case "makeDriver":
@@ -233,7 +233,7 @@ export default class VehicleSheet extends BaseActorSheet {
 		if ( !this.actor.system.people.get(actor.id) ) {
 			try {
 				return await this.actor.system.addPerson(actor, { driver: driverDrop });
-			} catch(err) {
+			} catch ( err ) {
 				return ui.notifications.error(err.message);
 			}
 		}

@@ -512,6 +512,7 @@ export default class BaseItemSheetV2 extends PrimarySheetMixin(EHDocumentSheet) 
 	 * Handle the dropping of an advancement or item with advancements onto the advancements tab.
 	 * @param {DragEvent} event - The concluding DragEvent which contains drop data.
 	 * @param {object} data - The data transfer extracted from the event.
+	 * @returns {false|void}
 	 */
 	async _onDropAdvancement(event, data) {
 		let advancements;
@@ -536,7 +537,7 @@ export default class BaseItemSheetV2 extends PrimarySheetMixin(EHDocumentSheet) 
 		if ( showDialog ) {
 			try {
 				advancements = await AdvancementMigrationDialog.createDialog(this.item, advancements);
-			} catch(error) {
+			} catch {
 				return false;
 			}
 		}

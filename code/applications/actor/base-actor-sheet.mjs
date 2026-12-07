@@ -404,7 +404,7 @@ export default class BaseActorSheet extends foundry.appv1.sheets.ActorSheet {
 		}
 
 		// Effect Listeners
-		for ( const element of html.querySelectorAll('.effect-controls [data-action]') ) {
+		for ( const element of html.querySelectorAll(".effect-controls [data-action]") ) {
 			element.addEventListener("click", ActiveEffectEH.onEffectAction.bind(this));
 		}
 
@@ -508,7 +508,7 @@ export default class BaseActorSheet extends foundry.appv1.sheets.ActorSheet {
 		event.preventDefault();
 		const { type, level } = event.currentTarget.dataset;
 		const condition = event.target.closest("[data-condition]")?.dataset.condition;
-		switch (type) {
+		switch ( type ) {
 			case "add":
 				this.conditionAddMode = !this.conditionAddMode;
 				return this.render();
@@ -532,7 +532,7 @@ export default class BaseActorSheet extends foundry.appv1.sheets.ActorSheet {
 	_onConfig(event) {
 		event.preventDefault();
 		const { type, key } = event.currentTarget.dataset;
-		switch (type) {
+		switch ( type ) {
 			case "ability":
 				return new AbilityConfig(key, this.actor).render(true);
 			case "action":
@@ -585,7 +585,7 @@ export default class BaseActorSheet extends foundry.appv1.sheets.ActorSheet {
 		const id = container?.dataset.itemId;
 		const item = id ? this.actor.items.get(id) : null;
 		const { type, key } = event.currentTarget.dataset;
-		switch (type) {
+		switch ( type ) {
 			case "add":
 				let data;
 				try {
@@ -596,7 +596,7 @@ export default class BaseActorSheet extends foundry.appv1.sheets.ActorSheet {
 					}, data);
 					const document = await this.actor.createEmbeddedDocuments("Item", [data]);
 					return document[0].sheet.render(true);
-				} catch(err) { return; }
+				} catch { return; }
 			case "armor-damage":
 				return item?.update({"system.damaged": true});
 			case "armor-repair":
@@ -610,7 +610,7 @@ export default class BaseActorSheet extends foundry.appv1.sheets.ActorSheet {
 				if ( manager.steps.length ) {
 					try {
 						if ( await AdvancementConfirmationDialog.forDelete(item) ) return manager.render(true);
-					} catch(err) { return; }
+					} catch { return; }
 				}
 				return item.deleteDialog();
 			case "edit":

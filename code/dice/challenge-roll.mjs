@@ -69,6 +69,7 @@ export default class ChallengeRoll extends BaseRoll {
 	 * @param {ChallengeRollConfiguration|ChallengeRollConfiguration[]} [configs={}] - Roll configuration data.
 	 * @param {BaseMessageConfiguration} [message={}] - Configuration data that guides roll message creation.
 	 * @param {ChallengeDialogConfiguration} [options={}] - Data for the roll configuration dialog.
+	 * @returns {ChallengeRoll[]}
 	 */
 	static async build(configs={}, message={}, options={}) {
 		if ( foundry.utils.getType(configs) === "Object" ) configs = [configs];

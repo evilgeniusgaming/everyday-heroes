@@ -142,6 +142,6 @@ export default class RestDialog extends Dialog {
 			}, { data: { "flags.everyday-heroes.medicalAttention": true } });
 			this.result.medicalRoll = roll[0];
 			this.render();
-		} catch(err) {}
+		} catch {}
 	}
 }

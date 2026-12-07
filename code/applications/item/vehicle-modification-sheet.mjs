@@ -1,4 +1,3 @@
-import { numberFormat } from "../../utils.mjs";
 import BaseItemSheetV2 from "./base-item-sheet-v2.mjs";
 
 /**
@@ -36,7 +35,7 @@ export default class VehicleModificationSheet extends BaseItemSheetV2 {
 			this._createFormField(context, "armorValue"),
 			{ header: { text: "EH.Equipment.Property.Label[other]" } },
 			{ template: "everydayHeroes.item-properties" }
-		]
+		];
 
 		return context;
 	}

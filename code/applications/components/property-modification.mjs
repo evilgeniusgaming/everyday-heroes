@@ -126,7 +126,7 @@ export default class PropertyModificationElement extends AdoptedStyleSheetMixin(
 
 	/**
 	 * Redirect focus requests into the inner input.
-	 * @param {object} options  Focus options forwarded to inner input.
+	 * @param {object} options - Focus options forwarded to inner input.
 	 */
 	focus(options) {
 		this.#shadowRoot.querySelector("input")?.focus(options);
@@ -136,7 +136,7 @@ export default class PropertyModificationElement extends AdoptedStyleSheetMixin(
 
 	/**
 	 * Change the value by one step, looping around if the limits have been reached.
-	 * @param {boolean} [up=true]  Should the value step up or down?
+	 * @param {boolean} [up=true] - Should the value step up or down?
 	 */
 	step(up=true) {
 		const levels = [-1, 0, 1];
@@ -149,7 +149,7 @@ export default class PropertyModificationElement extends AdoptedStyleSheetMixin(
 
 	/**
 	 * Handle changes to the input value directly.
-	 * @param {Event} event  Triggering change event.
+	 * @param {Event} event - Triggering change event.
 	 */
 	#onChangeInput(event) {
 		this.step(event.target.valueAsNumber > this.value);
@@ -159,7 +159,7 @@ export default class PropertyModificationElement extends AdoptedStyleSheetMixin(
 
 	/**
 	 * Handle a click event for modifying the value.
-	 * @param {PointerEvent} event  Triggering click event.
+	 * @param {PointerEvent} event - Triggering click event.
 	 */
 	#onClick(event) {
 		event.preventDefault();

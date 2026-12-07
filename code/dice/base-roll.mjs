@@ -119,7 +119,7 @@ export default class BaseRoll extends Roll {
 			const DialogClass = options.applicationClass ?? this.DefaultConfigurationDialog;
 			try {
 				rolls = await DialogClass.configure(configs, options, message);
-			} catch(err) {
+			} catch ( err ) {
 				if ( !err ) return;
 				throw err;
 			}
