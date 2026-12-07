@@ -44,7 +44,7 @@ export default class DriverTemplate extends foundry.abstract.DataModel {
 	/*  Socket Event Handlers                    */
 	/* ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ */
 
-	_preCreate(data, options, user) {
+	_preCreateDriverVehicle(data, options, user) {
 		if ( !options.keepEmbeddedId ) this.parent.updateSource({"system.vehicle.actor": null});
 	}
 }
