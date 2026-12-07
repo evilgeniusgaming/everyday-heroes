@@ -288,7 +288,17 @@ export default class ActivatableTemplate extends foundry.abstract.DataModel {
 			],
 			group: { label: "EH.Consumption.Label" }
 		},
-		// TODO: Dice consumption
+		"dice" in context.system.resource ? {
+			fields: [
+				this._createFormField(context, "resource.dice", {
+					classes: "label-top", placeholder: context.system.resource.amount
+				}),
+				this._createFormField(context, "resource.bonus", {
+					classes: "label-top"
+				})
+			],
+			group: { label: "EH.Consumption.ResourceRolls.Label" }
+		} : null,
 		{
 			fields: [
 				this._createFormField(context, "uses.max", { classes: "label-top" }),

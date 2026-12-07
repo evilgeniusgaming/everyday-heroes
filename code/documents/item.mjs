@@ -289,7 +289,8 @@ export default class ItemEH extends DocumentMixin(Item) {
 			const roll = await this.actor.rollResource({
 				resource: item.system.resource.target,
 				consumed: 0,
-				diceNumber: simplifyBonus(item.system.resource.dice, this.getRollData({ deterministic: true })),
+				diceNumber: item.system.resource.dice
+					? simplifyBonus(item.system.resource.dice, this.getRollData({ deterministic: true })) : undefined,
 				parts: item.system.resource.bonus ? [item.system.resource.bonus] : undefined
 			}, { create: false });
 			if ( roll ) {
